@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- Use `srp.to_lat_for_speech(text)` to compare Serbian text with a Latin-script
+  transcript. It converts Cyrillic even in quotes, links and mixed-case words.
+  `srp.to_lat` keeps its existing protections.
+
 ## 0.4.3
 
 No runtime behaviour changes.

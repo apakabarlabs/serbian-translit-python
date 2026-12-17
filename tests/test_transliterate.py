@@ -14,18 +14,27 @@ _ROUTES: dict[tuple[str, str], Callable[[str], str]] = {
 }
 
 
-def load_test_cases() -> list[tuple[str, str, str, str, str]]:
+def load_test_cases() -> tuple[list[tuple[str, str, str, str, str]], list[tuple[str, str]]]:
     path = Path(__file__).parent / "tests.yaml"
     with path.open(encoding="utf-8") as f:
         data = yaml.safe_load(f)
-    return [
+    conversions = [
         (section["section"], section["source"], section["target"], case["text"], case["want"])
         for section in data["tests"]
         for case in section["cases"]
     ]
+    return conversions, [(case["text"], case["want"]) for case in data["speech"]]
 
 
-@pytest.mark.parametrize(("section", "source", "target", "text", "want"), load_test_cases())
+CONVERSIONS, SPEECH = load_test_cases()
+
+
+@pytest.mark.parametrize(("text", "want"), SPEECH)
+def test_serbian_speech(text: str, want: str) -> None:
+    assert srp.to_lat_for_speech(text) == want
+
+
+@pytest.mark.parametrize(("section", "source", "target", "text", "want"), CONVERSIONS)
 def test_transliterate(section: str, source: str, target: str, text: str, want: str) -> None:
     func = _ROUTES[(source, target)]
     result = func(text)

@@ -564,3 +564,23 @@ tests:
     cases:
       - text: "Петар II с́еди"
         want: "Petar II śedi"
+
+speech:
+  - text: 'Радим у фирми „Нова зора”.'
+    want: 'Radim u firmi „Nova zora”.'
+  - text: 'Рекао је „Ћао!” и отишао.'
+    want: 'Rekao je „Ćao!” i otišao.'
+  - text: 'Знам да „љубав није реч, већ дело”.'
+    want: 'Znam da „ljubav nije reč, već delo”.'
+  - text: '«Његош» и "ЏЕЗ" на iPhone-у.'
+    want: '«Njegoš» i "DŽEZ" na iPhone-u.'
+  - text: 'https://пример.рс/Људи www.пример.рс име@пример.рс #Сутра @МојНалог'
+    want: 'https://primer.rs/Ljudi www.primer.rs ime@primer.rs #Sutra @MojNalog'
+  - text: 'iPhone и eПошта, ЉиЉа, XIV, ЂАК'
+    want: 'iPhone i ePošta, LjiLja, XIV, ĐAK'
+  - text: 'Јуче је био леп дан.'
+    want: 'Juče je bio lep dan.'
+  - text: ''
+    want: ''
+  - text: "„же\u0300на” и „жѐна”, café"
+    want: '„žèna” i „žèna”, café'

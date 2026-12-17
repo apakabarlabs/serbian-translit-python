@@ -30,7 +30,14 @@ cnr.to_cyr("śever")             # 'с́евер' (с + U+0301)
 cnr.to_lat("с́евер")             # 'śever'
 ```
 
-## Behaviour
+## Speech comparison (0.5.0 and later)
+
+Use `srp.to_lat_for_speech("Каже „Ћао!”")` to get `Kaže „Ćao!”` for comparison
+with a Latin-script transcript. This converts Serbian Cyrillic throughout
+the text, including links, email addresses, hashtags, mentions and mixed-case
+words. Keep the original for display and for opening links.
+
+## Standard conversion
 
 - **Digraphs** `lj`, `nj`, `dž` (Latin) ↔ `љ`, `њ`, `џ` (Cyrillic) with case preservation (`Nj` in title-case position, `NJ` inside all-caps).
 - **Montenegrin extras** `ś`, `ź` ↔ `с́`, `з́` (base letter + combining acute U+0301; no precomposed codepoints exist).
