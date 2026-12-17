@@ -42,7 +42,8 @@ cnr.to_lat("с́евер")             # 'śever'
 
 ## Rules and tests
 
-Rules live in [`serbian_translit/data/rules.yaml`](https://github.com/apakabarlabs/serbian-translit-python/blob/main/serbian_translit/data/rules.yaml); test cases in [`tests/tests.yaml`](https://github.com/apakabarlabs/serbian-translit-python/blob/main/tests/tests.yaml). Both files are the source of truth shared with the [Swift](https://github.com/apakabarlabs/serbian-translit-swift) and (upcoming) Kotlin ports so behaviour stays identical across languages.
+The [rules](https://github.com/apakabarlabs/serbian-translit-python/blob/main/serbian_translit/data/rules.yaml) and [test cases](https://github.com/apakabarlabs/serbian-translit-python/blob/main/tests/tests.yaml) come from this repository.
+With the [Swift](https://github.com/apakabarlabs/serbian-translit-swift) and [Kotlin](https://github.com/apakabarlabs/serbian-translit-kotlin) repositories in sibling directories, run `make sync-yaml` to update both ports.
 
 ## Documentation
 

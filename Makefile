@@ -5,6 +5,8 @@
 sync-yaml:
 	cp serbian_translit/data/rules.yaml ../serbian-translit-swift/Sources/SerbianTranslit/Resources/
 	cp tests/tests.yaml ../serbian-translit-swift/Tests/SerbianTranslitTests/Resources/
+	cp serbian_translit/data/rules.yaml ../serbian-translit-kotlin/src/main/resources/fm/apakabar/serbiantranslit/
+	cp tests/tests.yaml ../serbian-translit-kotlin/src/test/resources/fm/apakabar/serbiantranslit/
 
 install:
 	python3 -m venv venv
